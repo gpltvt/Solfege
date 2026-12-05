@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solfège</title>
+  <meta name="description" content="Apprendre le solfège et écrire ses partitions">
+  <meta name="theme-color" content="#2E5B4B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#learn">
+        <img src="icons/icon.svg" alt="" width="34" height="34">
+        <span>Solfège</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#learn" data-view="learn">Apprendre</a>
+        <a href="#scores" data-view="scores">Mes partitions</a>
+      </nav>
+      <button type="button" id="install-app" class="install" hidden>Installer l’application</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- ===== Apprendre ===== -->
+    <section id="view-learn" hidden>
+      <h2>Apprendre</h2>
+      <div class="level-card">
+        <p id="progress-summary"></p>
+        <div class="meter" aria-hidden="true"><span id="progress-fill"></span></div>
+      </div>
+
+      <div id="learn-home">
+        <div class="segmented" id="track-tabs" role="group" aria-label="Parcours"></div>
+        <p id="track-description" class="lead"></p>
+        <ol id="lesson-list"></ol>
+      </div>
+
+      <div id="learn-intro" class="panel" hidden>
+        <h3 id="intro-title"></h3>
+        <div id="intro-text" class="prose"></div>
+        <p id="intro-goal" class="goal"></p>
+        <div class="actions">
+          <button type="button" id="intro-start" class="primary">Commencer</button>
+          <button type="button" id="intro-back">Retour</button>
+        </div>
+      </div>
+
+      <div id="learn-quiz" class="panel" hidden>
+        <p id="quiz-progress" class="muted"></p>
+        <p id="quiz-prompt" class="prompt"></p>
+        <div id="quiz-staff"></div>
+        <button type="button" id="quiz-listen" hidden>🔊 Réécouter</button>
+        <div id="quiz-answers" class="answers" role="group" aria-label="Réponses"></div>
+        <div id="quiz-piano" class="piano" hidden></div>
+        <p id="quiz-feedback" role="status"></p>
+        <div class="actions">
+          <button type="button" id="quiz-next" class="primary" hidden>Suivant</button>
+          <button type="button" id="quiz-quit">Quitter la leçon</button>
+        </div>
+      </div>
+
+      <div id="learn-result" class="panel" hidden>
+        <h3 id="result-score"></h3>
+        <p id="result-message"></p>
+        <p id="result-time" class="muted"></p>
+        <div class="actions">
+          <button type="button" id="result-next" class="primary" hidden>Leçon suivante</button>
+          <button type="button" id="result-retry">Recommencer</button>
+          <button type="button" id="result-back">Retour aux leçons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Mes partitions ===== -->
+    <section id="view-scores" hidden>
+      <div class="page-head">
+        <h2>Mes partitions</h2>
+        <button type="button" id="new-score" class="primary">Nouvelle partition</button>
+      </div>
+      <ul id="score-list"></ul>
+      <div class="backup">
+        <h3>Sauvegarde</h3>
+        <p class="muted">Tes partitions et ta progression sont gardées dans ce navigateur. Une sauvegarde te permet de les retrouver ou de les copier sur un autre appareil.</p>
+        <div class="actions">
+          <button type="button" id="export-all">Tout sauvegarder</button>
+          <label class="file-button">Importer une sauvegarde <input type="file" id="import-file" accept="application/json"></label>
+        </div>
+        <p id="import-message" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ===== Éditeur ===== -->
+    <section id="view-editor" hidden>
+      <div class="editor-head">
+        <a href="#scores" class="back">← Mes partitions</a>
+        <input type="text" id="score-title" aria-label="Titre de la partition" maxlength="80">
+        <span id="save-status" role="status"></span>
+      </div>
+
+      <div class="editor-layout" id="editor-layout" data-guide="on">
+        <div class="editor-main">
+          <div class="settings" role="group" aria-label="Réglages de la partition">
+            <label>Clé
+              <select id="score-clef">
+                <option value="treble">Sol</option>
+                <option value="bass">Fa</option>
+              </select>
+            </label>
+            <label>Armure
+              <select id="score-key"></select>
+            </label>
+            <label>Mesure
+              <select id="score-time">
+                <option value="4/4">4/4</option>
+                <option value="3/4">3/4</option>
+                <option value="2/4">2/4</option>
+                <option value="6/8">6/8</option>
+              </select>
+            </label>
+            <label>Tempo <input type="number" id="score-tempo" min="30" max="220" step="1"></label>
+            <label class="check"><input type="checkbox" id="toggle-piano"> Clavier de piano</label>
+            <span class="spacer"></span>
+            <button type="button" id="play-score" class="primary">▶ Écouter</button>
+            <button type="button" id="export-pdf">Exporter en PDF</button>
+          </div>
+
+          <div class="next-note" role="group" aria-label="Prochaine note">
+            <span class="next-label">Prochaine note</span>
+            <button type="button" data-duration="w" aria-pressed="false" title="4 temps"><span>Ronde</span><kbd>R</kbd></button>
+            <button type="button" data-duration="h" aria-pressed="false" title="2 temps"><span>Blanche</span><kbd>B</kbd></button>
+            <button type="button" data-duration="q" aria-pressed="true" title="1 temps"><span>Noire</span><kbd>N</kbd></button>
+            <button type="button" data-duration="8" aria-pressed="false" title="1/2 temps"><span>Croche</span><kbd>C</kbd></button>
+            <button type="button" data-duration="16" aria-pressed="false" title="1/4 de temps"><span>Double croche</span><kbd>D</kbd></button>
+            <button type="button" id="dot-toggle" aria-pressed="false" title="Ajoute la moitié de la durée"><span>Pointée</span><kbd>P</kbd></button>
+            <button type="button" id="rest-toggle" aria-pressed="false"><span>Silence</span><kbd>S</kbd></button>
+          </div>
+
+          <h2 id="print-title" class="print-only"></h2>
+          <div id="score-container"></div>
+          <p id="selection-info" role="status"></p>
+          <p id="editor-message" role="status"></p>
+        </div>
+
+        <aside id="guide" class="guide" aria-label="Guide des touches">
+          <div class="guide-head">
+            <h2>Guide des touches</h2>
+            <button type="button" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">Masquer</button>
+          </div>
+          <div id="guide-body" class="guide-body">
+            <h3>Placer des notes</h3>
+            <dl>
+              <div><dt><kbd>Clic</kbd></dt><dd>Place une note sur la portée. Un clic sur une note la sélectionne.</dd></div>
+              <div><dt><kbd>R</kbd><kbd>B</kbd><kbd>N</kbd><kbd>C</kbd><kbd>D</kbd></dt><dd>Durée de la prochaine note : ronde, blanche, noire, croche, double croche</dd></div>
+              <div><dt><kbd>P</kbd></dt><dd>La prochaine note est pointée</dd></div>
+              <div><dt><kbd>S</kbd></dt><dd>Place un silence au lieu d’une note</dd></div>
+              <div><dt><kbd>K</kbd></dt><dd>Affiche ou masque le clavier de piano</dd></div>
+            </dl>
+
+            <h3>Modifier la note sélectionnée</h3>
+            <dl>
+              <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Note précédente, note suivante</dd></div>
+              <div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Monte ou descend d’un cran</dd></div>
+              <div><dt><kbd>Maj</kbd> + <kbd>↑</kbd><kbd>↓</kbd></dt><dd>Monte ou descend d’une octave</dd></div>
+              <div><dt><kbd>+</kbd><kbd>-</kbd><kbd>=</kbd></dt><dd>Dièse, bémol, bécarre (la même touche une 2<sup>e</sup> fois l’enlève)</dd></div>
+              <div><dt><kbd>Maj</kbd> + <kbd>R</kbd><kbd>B</kbd><kbd>N</kbd><kbd>C</kbd><kbd>D</kbd></dt><dd>Change la durée de la note</dd></div>
+              <div><dt><kbd>Maj</kbd> + <kbd>P</kbd></dt><dd>Pointe ou dépointe la note</dd></div>
+              <div><dt><kbd>Suppr</kbd></dt><dd>Supprime la note</dd></div>
+              <div><dt><kbd>Échap</kbd></dt><dd>Désélectionne</dd></div>
+            </dl>
+
+            <h3>La partition</h3>
+            <dl>
+              <div><dt><kbd>Espace</kbd></dt><dd>Écouter, arrêter</dd></div>
+              <div><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Annuler</dd></div>
+              <div><dt><kbd>Ctrl</kbd> + <kbd>Y</kbd></dt><dd>Rétablir</dd></div>
+              <div><dt><kbd>M</kbd></dt><dd>Ajoute une mesure</dd></div>
+              <div><dt><kbd>Maj</kbd> + <kbd>M</kbd></dt><dd>Supprime la dernière mesure</dd></div>
+              <div><dt><kbd>Ctrl</kbd> + <kbd>P</kbd></dt><dd>Exporte en PDF</dd></div>
+              <div><dt><kbd>H</kbd></dt><dd>Affiche ou masque ce guide</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <div id="piano-panel" class="piano-panel" hidden>
+        <div id="piano-handle" class="piano-handle" tabindex="0" aria-label="Déplacer le clavier (flèches du clavier)">
+          <span>⠿ Clavier de piano : glisse ici pour le déplacer</span>
+          <button type="button" id="piano-reset">Replacer</button>
+        </div>
+        <div id="piano" class="piano"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/vendor/vexflow.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
