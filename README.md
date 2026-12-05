@@ -1,6 +1,33 @@
 # Solfège
-
 Site local d'apprentissage du solfège et d'écriture de partitions.
+
+## Histoire du site
+Joueuse de piano en autodidacte depuis 2020, le solfège n'a jamais fait partie de mon parcours. Aujourd'hui, le développement de cet outil me permet d'apprendre le solfège pas à pas, pour le piano et **bientôt** pour l'ocarina.
+
+## Ce qu'on peut y faire
+### Apprendre
+3 parcours, à suivre dans l'ordre, ou pas:
+| Parcours | Pour quoi faire ? |
+|---|---|
+| **Principal** | Les notes en clé de sol et de fa, les durées, les silences, les armures… Chaque leçon réussie débloque la suivante. |
+| **Oreille** | Est-ce que ça monte ou ça descend ? Quel intervalle ? On entraîne l'écoute. |
+| **Technique** | Des exercices rapides pour retrouver les notes sur le clavier sans réfléchir. |
+
+La progression est conservée, on reprend exactement là où on s'arrête.
+
+### Écrire ses partitions
+- Clique sur la portée pour poser une note, puis **tout se fait au clavier** : flèches pour monter ou descendre, `+` pour un dièse, `N` pour une noire…
+- Un **guide des touches** reste à côté de la partition (touche `H`) : pas besoin de retenir quoi que ce soit.
+- Un petit **piano flottant** (touche `K`) pour jouer les notes au lieu de les placer.
+- **Écoute** ta partition avec `Espace`.
+- Clés de sol et de fa, 15 armures, mesures 4/4, 3/4, 2/4 et 6/8, notes pointées.
+- **Export en PDF** joliment mis en page, prêt à imprimer et poser sur le pupitre.
+
+L'application de solfège peut s'installer comme une vraie application, sur ordinateur et téléphone, et fonctionne même hors ligne.
+
+## Et les données?
+Pas de compte ni de serveur, les partitions sont enregistrées dans le navigateur.
+Pour passer les données sur un autre appareil ou pour les conserver directement sur l'ordinateur: Mes partitions -> Tout sauvegarder.
 
 ## Lancer le site
 
@@ -37,52 +64,11 @@ sont alors altérées automatiquement : la note reste « sans signe » sur la pa
 elle sonne avec son dièse ou son bémol. Un signe écrit (♯, ♭, ♮) reste valable jusqu'à la barre de mesure, sur la
 même hauteur. Les règles sont dans `js/music.js` (`resolveAccidentals`).
 
-## Éditeur au clavier
-
-Le « Guide des touches » à droite de la partition liste tous les raccourcis (touche `H` pour l'afficher ou le masquer ;
-ton choix est retenu). En résumé : `R B N C D` choisissent la durée de la prochaine note, `P` la pointe, `S` place un
-silence, les flèches déplacent la sélection ou la note, `+` `-` `=` posent dièse, bémol, bécarre, `Maj` + lettre
-modifie la note sélectionnée, `M` ajoute une mesure, `Espace` lance l'écoute, `K` affiche le clavier de piano.
-Les raccourcis sont dans `js/editor/editor.js` (gestionnaire `keydown`) ; si tu en ajoutes, pense au guide dans `index.html`.
-
 ## Utiliser le site comme une application
-
-Le site est une application web installable (PWA) : après la première visite, il fonctionne aussi sans connexion.
-
-- **Chrome / Edge (ordinateur)** : bouton « Installer l'application » dans l'en-tête du site, ou icône d'installation dans la barre d'adresse.
-- **Android (Chrome)** : menu ⋮ → « Installer l'application ».
-- **iPhone / iPad (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
 
 L'installation demande une adresse en `http://localhost` ou en `https://` : elle marche avec `python -m http.server` ou une fois le site hébergé.
 
 **Quand tu modifies un fichier**, change `CACHE_VERSION` dans `sw.js` (ex. `solfege-v2`) et ajoute tout nouveau fichier à la liste `ASSETS`,
 sinon l'application peut continuer à afficher l'ancienne copie.
 
-## Mettre le site en ligne
-
-Le site est 100 % statique (aucun serveur à gérer).
-
-### GitHub Pages (gratuit)
-
-1. Crée un dépôt sur GitHub (ex. `solfege`), puis, dans ce dossier :
-
-        git init
-        git add .
-        git commit -m "Solfège"
-        git branch -M main
-        git remote add origin https://github.com/<ton-compte>/solfege.git
-        git push -u origin main
-
-2. Sur GitHub : **Settings → Pages → Build and deployment → Source : Deploy from a branch → `main` / `(root)`** → Save.
-3. Après une minute, le site est sur `https://<ton-compte>.github.io/solfege/`.
-
-### Vercel (gratuit)
-
-1. Pousse le dossier sur GitHub comme ci-dessus.
-2. Sur vercel.com : **Add New → Project**, importe le dépôt. Framework : « Other », aucune commande de build, dossier de sortie : racine. Deploy.
-
-### À savoir
-
-- Les partitions et la progression sont gardées **dans le navigateur, par adresse** : la version `localhost:8080`, la version en ligne et chaque appareil ont chacun leurs propres données.
-  Pour les transférer : « Tout sauvegarder » (page *Mes partitions*), puis « Importer une sauvegarde » sur l'autre adresse.
-- Un dépôt public rend le code visible, mais pas tes données (elles restent chez toi).
+<p align="center"><sub>Fait avec le coeur par <a href="https://github.com/gpltvt">gpltvt</a></sub></p>
