@@ -2,14 +2,20 @@
 // VexFlow est chargé par une balise <script> (js/vendor/vexflow.js) : variable globale Vex.
 
 import { CLEF_INFO, measureBeats, measureCapacity, stepFromY } from '../music.js';
+import { fingeringSpec, holeStates } from '../ocarina/fingerings.js';
+import { ocarinaGroup } from '../ocarina/diagram.js';
 
 export const LAYOUT = { margin: 10, rowHeight: 150, minMeasureWidth: 280 };
 const SELECT_COLOR = '#B3402A';
+const FINGERING_SPACE = 50; // hauteur ajoutée à chaque ligne quand les doigtés d'ocarina sont affichés
+const FINGERING_WIDTH = 56;
 
 // options.pageRows : si présent, la partition est découpée en « pages » de ce nombre de lignes (impression PDF).
+// options.fingerings : Map note -> altération réelle ; si présent, le doigté d'ocarina est dessiné sous chaque note.
 export function renderScore(container, score, selection, options = {}) {
   const VF = window.Vex.Flow;
   container.replaceChildren();
+  const rowHeight = LAYOUT.rowHeight + (options.fingerings ? FINGERING_SPACE : 0);
 
   const width = Math.max(320, container.clientWidth);
   const usable = width - 2 * LAYOUT.margin;
@@ -25,7 +31,7 @@ export function renderScore(container, score, selection, options = {}) {
     if (!pageContexts[page]) {
       const host = pageSize === rows ? container : container.appendChild(Object.assign(document.createElement('div'), { className: 'print-page' }));
       const renderer = new VF.Renderer(host, VF.Renderer.Backends.SVG);
-      renderer.resize(width, Math.min(pageSize, rows - page * pageSize) * LAYOUT.rowHeight + 10);
+      renderer.resize(width, Math.min(pageSize, rows - page * pageSize) * rowHeight + 10);
       pageContexts[page] = renderer.getContext();
     }
     return pageContexts[page];
@@ -36,7 +42,7 @@ export function renderScore(container, score, selection, options = {}) {
     const col = m % perRow;
     const row = Math.floor(m / perRow);
     const ctx = contextForPage(Math.floor(row / pageSize));
-    const stave = new VF.Stave(LAYOUT.margin + col * measureWidth, (row % pageSize) * LAYOUT.rowHeight, measureWidth);
+    const stave = new VF.Stave(LAYOUT.margin + col * measureWidth, (row % pageSize) * rowHeight, measureWidth);
     if (col === 0) {
       stave.addClef(score.clef);
       if (score.keySignature && score.keySignature !== 'C') stave.addKeySignature(score.keySignature);
@@ -87,14 +93,33 @@ export function renderScore(container, score, selection, options = {}) {
     voice.draw(ctx, stave);
     beams.forEach((beam) => beam.setContext(ctx).draw());
 
-    vfNotes.forEach((note) => {
+    vfNotes.forEach((note, i) => {
       const x = note.getAbsoluteX();
       info.notes.push({ cx: x + 6, y: note.getYs()[0] });
+      const n = measure.notes[i];
+      if (options.fingerings && !n.rest) drawFingering(ctx.svg, n, options.fingerings.get(n), x + 6, topLineY + 8.2 * spacing);
     });
   });
 
   layout.svg = container.querySelector('svg');
   return layout;
+}
+
+// Petit schéma d'ocarina sous une note ; une note que l'ocarina ne peut pas jouer est marquée d'une croix.
+function drawFingering(svg, note, accidental, x, y) {
+  const spec = fingeringSpec(note.pitch, accidental ?? null);
+  if (spec) {
+    svg.append(ocarinaGroup(holeStates(spec), x, y, FINGERING_WIDTH));
+    return;
+  }
+  const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  Object.entries({ x, y: y + 16, 'text-anchor': 'middle', 'font-size': 16, fill: SELECT_COLOR, 'font-family': 'sans-serif' })
+    .forEach(([k, v]) => text.setAttribute(k, v));
+  text.textContent = '×';
+  const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+  title.textContent = 'Note trop grave ou trop aiguë pour l’ocarina';
+  text.append(title);
+  svg.append(text);
 }
 
 // Retrouve ce qui se trouve sous le clic (coordonnées relatives au SVG).

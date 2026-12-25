@@ -41,6 +41,7 @@
       <div id="learn-home">
         <div class="segmented" id="track-tabs" role="group" aria-label="Parcours"></div>
         <p id="track-description" class="lead"></p>
+        <button type="button" id="open-chart" hidden>Tableau des doigtés</button>
         <ol id="lesson-list"></ol>
       </div>
 
@@ -54,11 +55,31 @@
         </div>
       </div>
 
+      <div id="learn-chart" class="panel wide" hidden>
+        <h3>Tableau des doigtés</h3>
+        <p class="muted">Ocarina 12 trous en Do. Rond noir : trou bouché ; rond blanc : ouvert ; les deux ronds sous l’embouchure sont les pouces. Clique sur une case pour entendre la note. Compare avec ta notice : si un doigté est différent, dis-le-moi !</p>
+        <div id="chart-grid" class="chart-grid"></div>
+        <div class="actions"><button type="button" id="chart-back">Retour aux leçons</button></div>
+      </div>
+
       <div id="learn-quiz" class="panel" hidden>
         <p id="quiz-progress" class="muted"></p>
         <p id="quiz-prompt" class="prompt"></p>
-        <div id="quiz-staff"></div>
-        <button type="button" id="quiz-listen" hidden>Réécouter</button>
+        <div class="quiz-visuals">
+          <div id="quiz-staff"></div>
+          <div id="quiz-ocarina" class="oc-area"></div>
+        </div>
+        <div id="quiz-mic" class="mic" hidden>
+          <p id="mic-status" class="mic-status" role="status"></p>
+          <div class="mic-display">
+            <span id="mic-note" class="mic-note">…</span>
+            <div class="tuner" aria-hidden="true"><span class="tuner-mark"></span><span id="mic-needle" class="tuner-needle"></span></div>
+            <span id="mic-hint" class="muted"></span>
+          </div>
+          <button type="button" id="mic-skip">Je n’y arrive pas</button>
+        </div>
+        <button type="button" id="quiz-validate" class="primary" hidden>Valider le doigté</button>
+        <button type="button" id="quiz-listen" hidden>🔊 Réécouter</button>
         <div id="quiz-answers" class="answers" role="group" aria-label="Réponses"></div>
         <div id="quiz-piano" class="piano" hidden></div>
         <p id="quiz-feedback" role="status"></p>
@@ -128,6 +149,7 @@
             </label>
             <label>Tempo <input type="number" id="score-tempo" min="30" max="220" step="1"></label>
             <label class="check"><input type="checkbox" id="toggle-piano"> Clavier de piano</label>
+            <label class="check"><input type="checkbox" id="toggle-ocarina"> Doigtés d’ocarina</label>
             <span class="spacer"></span>
             <button type="button" id="play-score" class="primary">▶ Écouter</button>
             <button type="button" id="export-pdf">Exporter en PDF</button>
@@ -163,6 +185,7 @@
               <div><dt><kbd>P</kbd></dt><dd>La prochaine note est pointée</dd></div>
               <div><dt><kbd>S</kbd></dt><dd>Place un silence au lieu d’une note</dd></div>
               <div><dt><kbd>K</kbd></dt><dd>Affiche ou masque le clavier de piano</dd></div>
+              <div><dt><kbd>O</kbd></dt><dd>Affiche ou masque les doigtés d’ocarina sous les notes</dd></div>
             </dl>
 
             <h3>Modifier la note sélectionnée</h3>

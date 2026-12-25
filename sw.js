@@ -5,7 +5,7 @@
 // Quand tu ajoutes un fichier au projet, ajoute-le à la liste ASSETS ci-dessous
 // et change CACHE_VERSION pour que les anciennes copies soient supprimées.
 
-const CACHE_VERSION = 'solfege-v2';
+const CACHE_VERSION = 'solfege-v3';
 
 const ASSETS = [
   './',
@@ -35,6 +35,9 @@ const ASSETS = [
   'js/learn/lessons.js',
   'js/learn/exercises.js',
   'js/learn/staff.js',
+  'js/ocarina/fingerings.js',
+  'js/ocarina/diagram.js',
+  'js/ocarina/pitch.js',
   'js/vendor/vexflow.js',
 ];
 

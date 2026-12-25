@@ -4,6 +4,7 @@
 import {
   DURATIONS, KEY_SIGNATURES, LETTERS, keyAlterations, keyInfo, parsePitch, pitchToStep, stepToPitch,
 } from '../music.js';
+import { fingeringSpec, soundingPitch, soundingMidi } from '../ocarina/fingerings.js';
 
 export const NOTE_NAMES = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
 const DURATION_NAMES = { w: 'Ronde', h: 'Blanche', q: 'Noire', 8: 'Croche', 16: 'Double croche' };
@@ -259,7 +260,85 @@ function pianoKeyInKey(cfg) {
   };
 }
 
+/* ---------- Ocarina ---------- */
+// Les notes du pool sont écrites comme sur la notice (Do grave = c/4) ; le son est joué une octave plus haut.
+
+const ocaSound = (pitch, accidental) => [{ pitch: soundingPitch(pitch), accidental }];
+
+function ocaFingeringName(cfg) {
+  const spec = pick(cfg.pool);
+  const { pitch, accidental } = parseSpec(spec);
+  const labels = cfg.chromatic
+    ? [...new Set(cfg.pool.map((s) => { const p = parseSpec(s); return noteLabel(p.pitch, p.accidental); }))]
+      .sort((a, b) => NOTE_NAMES.indexOf(a.replace('♯', '')) - NOTE_NAMES.indexOf(b.replace('♯', '')) || a.length - b.length)
+    : NOTE_NAMES;
+  return {
+    key: spec,
+    prompt: 'Quelle note joue ce doigté ?',
+    fingering: fingeringSpec(pitch, accidental),
+    answers: labels.map((l) => ({ id: l, label: l })),
+    correct: noteLabel(pitch, accidental),
+    afterSound: ocaSound(pitch, accidental),
+  };
+}
+
+function ocaBuildFingering(cfg) {
+  const spec = pick(cfg.pool);
+  const { pitch, accidental } = parseSpec(spec);
+  return {
+    key: spec,
+    prompt: 'Forme le doigté de cette note : clique sur les trous à boucher, puis valide.',
+    staff: { clef: 'treble', items: [note(pitch, 'w', accidental)], width: 150 },
+    buildTarget: fingeringSpec(pitch, accidental),
+    targetLabel: noteLabel(pitch, accidental),
+    afterSound: ocaSound(pitch, accidental),
+  };
+}
+
+function ocaListen(cfg) {
+  const spec = pick(cfg.pool);
+  const { pitch, accidental } = parseSpec(spec);
+  const others = shuffle([...new Set(cfg.pool)].filter((s) => s !== spec)).slice(0, 3);
+  return {
+    key: spec,
+    prompt: 'Écoute cette note : quel doigté la joue ?',
+    sound: ocaSound(pitch, accidental),
+    answerFingerings: true,
+    answers: shuffle([spec, ...others]).map((s) => {
+      const p = parseSpec(s);
+      return { id: s, label: noteLabel(p.pitch, p.accidental), fingering: fingeringSpec(p.pitch, p.accidental) };
+    }),
+    correct: spec,
+  };
+}
+
+function ocaPlay(cfg) {
+  const spec = pick(cfg.pool);
+  const { pitch, accidental } = parseSpec(spec);
+  const target = fingeringSpec(pitch, accidental);
+  return {
+    key: spec,
+    prompt: 'Joue cette note sur ton ocarina.',
+    staff: { clef: 'treble', items: [note(pitch, 'w', accidental)], width: 150 },
+    fingering: cfg.showFingering ? target : null,
+    micTarget: { midi: soundingMidi(pitch, accidental), label: noteLabel(pitch, accidental), fingering: target },
+    // Sans micro, la question devient « forme le doigté ».
+    buildTarget: null,
+    fallbackTarget: target,
+    targetLabel: noteLabel(pitch, accidental),
+    afterSound: ocaSound(pitch, accidental),
+  };
+}
+
+// Mélange plusieurs types d'exercices ocarina dans la même leçon.
+function ocaMix(cfg) {
+  const type = pick(cfg.types);
+  return { ...OCA_BUILDERS[type](cfg), key: `${type}:${Math.random()}` };
+}
+const OCA_BUILDERS = { ocaFingeringName, ocaBuildFingering, ocaListen, ocaPlay };
+
 const BUILDERS = {
+  ...OCA_BUILDERS, ocaMix,
   noteName, durationName, restName, beatsCount, pianoKey, earDirection, earInterval, earContour, earDegree,
   keyCount, keyName, noteInKey, pianoKeyInKey,
 };

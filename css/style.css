@@ -148,6 +148,46 @@ kbd {
 #quiz-feedback.ok { color: var(--ok); }
 #quiz-feedback.ko { color: var(--bad); }
 
+/* ---------- Ocarina ---------- */
+.ocarina { display: block; overflow: visible; }
+.oc-body { fill: #D3E3EC; stroke: #3F5B6B; stroke-width: 1.4; }
+.oc-ring { fill: #fff; stroke: #26332C; stroke-width: 1.2; }
+.oc-fill { fill: #1F2A24; }
+.oc-thumb .oc-ring { stroke-width: 1.4; }
+.oc-hit { fill: transparent; cursor: pointer; }
+.oc-hole[role="button"]:hover .oc-ring { stroke: var(--brown); stroke-width: 2; }
+.oc-hole[role="button"]:focus { outline: none; }
+.oc-hole[role="button"]:focus-visible .oc-ring { stroke: var(--brown); stroke-width: 2.6; }
+.ocarina.muted .oc-body { fill: #EEE6DD; }
+.ocarina-mini .oc-body { stroke-width: 2.2; }
+.ocarina-mini .oc-ring { stroke-width: 2; }
+.ocarina-mini.out .oc-body { fill: #F4DCD4; stroke: var(--bad); }
+
+.quiz-visuals { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1rem; }
+.quiz-visuals #quiz-staff { margin-bottom: 0; }
+.oc-area { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.oc-area:empty { display: none; }
+.oc-area figure { margin: 0; text-align: center; }
+.oc-area figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: .3rem; }
+.answers.fingerings { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.answers.fingerings button { padding: .6rem; }
+#quiz-validate { margin-bottom: 1rem; }
+
+.mic { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: .5rem 0 1rem; padding: 1rem 1.25rem; background: var(--green-tint); border-radius: 10px; }
+.mic-status { flex-basis: 100%; margin: 0; font-weight: 600; color: var(--green-deep); }
+.mic-display { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 16rem; }
+.mic-note { min-width: 4.5rem; font: 700 2rem var(--serif); color: var(--green-deep); }
+.tuner { position: relative; flex: 1; max-width: 14rem; height: .6rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 99px; }
+.tuner-mark { position: absolute; left: 50%; top: -.35rem; bottom: -.35rem; width: 2px; background: var(--brown); transform: translateX(-50%); }
+.tuner-needle { position: absolute; top: 50%; left: 50%; width: .9rem; height: .9rem; border-radius: 50%; background: var(--green); transform: translate(-50%, -50%); transition: left .1s linear; }
+
+#open-chart { margin-bottom: .25rem; }
+.panel.wide { max-width: none; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; margin-top: 1rem; }
+.chart-cell { flex-direction: column; gap: .25rem; padding: .6rem .4rem .2rem; }
+.chart-cell strong { font: 600 1.05rem var(--serif); color: var(--green-deep); }
+.chart-cell svg { max-width: 100%; }
+
 /* ---------- Mes partitions ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
 .page-head h2 { margin-bottom: .5rem; }

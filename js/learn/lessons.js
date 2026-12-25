@@ -1,6 +1,7 @@
 // Contenu pédagogique : parcours et leçons. Pour ajouter une leçon, ajoute un objet à LESSONS.
 // exercise.type : noteName | durationName | restName | beatsCount | pianoKey | earDirection | earInterval | earContour | earDegree
 //                 | keyCount | keyName | noteInKey | pianoKeyInKey (armures)
+//                 | ocaFingeringName | ocaBuildFingering | ocaListen | ocaPlay (micro) | ocaMix (plusieurs types) (ocarina)
 
 import { pitchToStep, stepToPitch } from '../music.js';
 
@@ -16,6 +17,10 @@ export const TRACKS = [
   {
     id: 'tech', title: 'Technique', linear: false,
     description: 'Gagne en vitesse et en aisance : lecture rapide, recherche des touches du piano, comptage des temps. Toutes les leçons sont libres.',
+  },
+  {
+    id: 'oca', title: 'Ocarina', linear: true,
+    description: 'Ton ocarina 12 trous en Do : les doigtés, puis jouer les notes devant le micro, qui te dit si c’est la bonne.',
   },
 ];
 
@@ -210,5 +215,87 @@ export const LESSONS = [
     id: 'tech-9', track: 'tech', title: 'Trouve la touche (avec une armure)',
     intro: ['Une note s’affiche avec son armure. Pense aux altérations avant de cliquer : si la note est un Fa et que l’armure contient un Fa♯, il faut jouer la touche noire.'],
     exercise: { type: 'pianoKeyInKey', keys: ['G', 'D', 'F', 'Bb'], octave: 4, pool: naturals('c/4', 'b/5') }, count: 10, passScore: 8,
+  },
+
+  /* ----- Ocarina (12 trous en Do, doigté de la notice) ----- */
+  {
+    id: 'oca-1', track: 'oca', title: 'Prendre l’ocarina en main',
+    intro: [
+      'Tiens l’ocarina à deux mains, l’embouchure vers toi : la main gauche à gauche, la main droite à droite. Les deux pouces bouchent les deux trous du dessous.',
+      'Bouche les trous avec la pulpe des doigts, bien à plat, sans appuyer fort : un trou mal bouché fait un son qui « siffle ». Souffle doucement et régulièrement, comme pour dire « tu ».',
+      'Sur les schémas, un rond noir est un trou bouché, un rond blanc est ouvert. Les deux ronds sous l’embouchure sont les pouces. Le Do grave se joue avec tout bouché, sauf les deux petits trous.',
+    ],
+    exercise: { type: 'ocaFingeringName', pool: ['c/4', 'd/4', 'e/4'] }, count: 8, passScore: 6,
+  },
+  {
+    id: 'oca-2', track: 'oca', title: 'Main droite : Do, Ré, Mi, Fa, Sol',
+    intro: [
+      'Depuis le Do grave, on lève un doigt de la main droite à chaque note, en partant de l’auriculaire : Ré (auriculaire levé), Mi (+ annulaire), Fa (+ majeur), Sol (+ index).',
+      'Le pouce droit reste toujours en place, et la main gauche ne bouge pas.',
+    ],
+    exercise: { type: 'ocaFingeringName', pool: naturals('c/4', 'g/4') }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-3', track: 'oca', title: 'Forme les doigtés de Do à Sol',
+    intro: ['À toi de jouer : une note s’affiche, clique sur les trous à boucher puis valide. Les ronds sous l’embouchure sont les pouces.'],
+    exercise: { type: 'ocaBuildFingering', pool: naturals('c/4', 'g/4') }, count: 8, passScore: 6,
+  },
+  {
+    id: 'oca-4', track: 'oca', title: 'Joue Do à Sol au micro',
+    intro: [
+      'Prends ton ocarina : une note s’affiche avec son doigté, joue-la et tiens-la une seconde. Le site écoute et te dit quelle note il entend.',
+      'Ton navigateur va demander l’accès au micro. Le son n’est ni enregistré ni envoyé : il est analysé sur place, et le micro est coupé dès que tu quittes l’exercice. Une pièce calme aide beaucoup.',
+    ],
+    exercise: { type: 'ocaPlay', pool: naturals('c/4', 'g/4'), showFingering: true }, count: 8, passScore: 6,
+  },
+  {
+    id: 'oca-5', track: 'oca', title: 'Main gauche : La, Si, Do aigu',
+    intro: [
+      'Après le Sol, c’est la main gauche qui se lève (la main droite reste levée, pouce droit en place). La : lève l’annulaire gauche. Si : lève aussi le majeur.',
+      'Do aigu : seuls les deux pouces et l’auriculaire gauche restent posés.',
+    ],
+    exercise: { type: 'ocaMix', types: ['ocaFingeringName', 'ocaBuildFingering'], pool: mix(naturals('c/4', 'g/4'), ['a/4', 'b/4', 'c/5']) }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-6', track: 'oca', title: 'La gamme de Do au micro',
+    intro: ['Joue les notes du Do grave au Do aigu, sans le doigté affiché cette fois. Si tu bloques, « Je n’y arrive pas » te montre le doigté.'],
+    exercise: { type: 'ocaPlay', pool: naturals('c/4', 'c/5') }, count: 8, passScore: 6,
+  },
+  {
+    id: 'oca-7', track: 'oca', title: 'Les notes aiguës : Ré, Mi, Fa',
+    intro: [
+      'Pour monter plus haut, on lève les pouces : Ré aigu = pouce droit et auriculaire gauche. Mi aigu = auriculaire gauche seul. Fa aigu = tout ouvert !',
+      'Les notes aiguës demandent un souffle un peu plus fort et plus rapide.',
+    ],
+    exercise: { type: 'ocaMix', types: ['ocaFingeringName', 'ocaBuildFingering', 'ocaPlay'], pool: mix(naturals('c/4', 'c/5'), ['d/5', 'e/5', 'f/5']) }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-8', track: 'oca', title: 'Les petits trous : Si et La graves',
+    intro: [
+      'Les deux petits trous servent aux notes plus graves que le Do. On les bouche en avançant le majeur pour couvrir à la fois son trou et le petit trou voisin.',
+      'Si grave : tout bouché + le petit trou droit. La grave : tout bouché, les deux petits trous compris. Souffle très doucement pour ces notes.',
+    ],
+    exercise: { type: 'ocaMix', types: ['ocaFingeringName', 'ocaBuildFingering', 'ocaPlay'], pool: mix(naturals('c/4', 'g/4'), ['a/3', 'b/3']) }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-9', track: 'oca', title: 'Dièses et bémols',
+    intro: [
+      'Les dièses se jouent avec des doigtés « croisés » : on lève un doigt mais on en garde un autre posé plus loin. Par exemple Fa♯ : pouce droit et majeur droit, sans l’index.',
+      'Le Do♯ grave se joue en bouchant l’auriculaire droit à moitié (sur le schéma, le rond est à moitié noir ; clique deux fois sur ce trou). Un si♭ se joue comme un la♯ : c’est le même son.',
+    ],
+    exercise: {
+      type: 'ocaMix', types: ['ocaFingeringName', 'ocaBuildFingering'], chromatic: true,
+      pool: ['c/4', 'c/4#', 'd/4', 'd/4#', 'e/4', 'f/4', 'f/4#', 'g/4', 'g/4#', 'a/4', 'a/4#', 'b/4'],
+    }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-10', track: 'oca', title: 'Le bon doigté à l’oreille',
+    intro: ['Une note est jouée : choisis le doigté qui la produit. Astuce : plus il y a de trous bouchés, plus la note est grave.'],
+    exercise: { type: 'ocaListen', pool: naturals('c/4', 'c/5') }, count: 10, passScore: 8,
+  },
+  {
+    id: 'oca-11', track: 'oca', title: 'Défi au micro : tout l’ocarina',
+    intro: ['Toute l’étendue de ton ocarina, du La grave au Fa aigu, avec quelques dièses. Tiens bien chaque note.'],
+    exercise: { type: 'ocaPlay', pool: [...naturals('a/3', 'f/5'), 'c/4#', 'f/4#', 'a/4#'] }, count: 10, passScore: 8,
   },
 ];

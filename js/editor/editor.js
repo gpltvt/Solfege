@@ -10,11 +10,13 @@ import { playPitch, playScore, stopPlayback, isPlaying } from '../audio.js';
 import { renderScore, hitTest } from './render.js';
 import { createPiano } from './piano.js';
 import { makeDraggable } from './floating.js';
+import { fingeringSpec } from '../ocarina/fingerings.js';
 
 const $ = (id) => document.getElementById(id);
 const EPSILON = 1e-9;
 const PRINT_WIDTH = 680; // largeur (px) d'une page A4 avec marges
 const PRINT_ROWS_PER_PAGE = 5;
+const PRINT_ROWS_WITH_FINGERINGS = 4;
 
 let score = null;
 let selection = null; // { m, n } : mesure et position de la note sélectionnée
@@ -22,6 +24,7 @@ let duration = 'q';
 let dotMode = false; // la prochaine note sera pointée
 let printing = false; // vrai pendant la préparation de l'export PDF
 let restMode = false;
+let showFingerings = false; // doigtés d'ocarina sous les notes
 let layout = null;
 let active = false;
 let saveTimer = null;
@@ -121,7 +124,10 @@ function render() {
   // On fige donc la hauteur et on remet le défilement exactement où il était.
   const { scrollX, scrollY } = window;
   box.style.minHeight = `${box.offsetHeight}px`;
-  layout = renderScore(box, score, printing ? null : selection, printing ? { pageRows: PRINT_ROWS_PER_PAGE } : {});
+  const options = {};
+  if (printing) options.pageRows = showFingerings ? PRINT_ROWS_WITH_FINGERINGS : PRINT_ROWS_PER_PAGE;
+  if (showFingerings) options.fingerings = resolveAccidentals(score);
+  layout = renderScore(box, score, printing ? null : selection, options);
   box.style.minHeight = '';
   window.scrollTo(scrollX, scrollY);
   updateControls();
@@ -197,8 +203,10 @@ function updateControls() {
   } else {
     const resolved = resolveAccidentals(score).get(note);
     const what = note.rest ? 'Silence' : frenchNoteName(note.pitch, note.accidental ?? resolved);
+    const outOfRange = showFingerings && !note.rest && !fingeringSpec(note.pitch, resolved ?? null);
     $('selection-info').textContent =
-      `Sélection : ${what}, ${DURATION_NAMES[note.duration]}${note.dotted ? ' pointée' : ''} (mesure ${selection.m + 1})`;
+      `Sélection : ${what}, ${DURATION_NAMES[note.duration]}${note.dotted ? ' pointée' : ''} (mesure ${selection.m + 1})`
+      + (outOfRange ? ' · trop grave ou trop aiguë pour l’ocarina (du La 3 au Fa 5)' : '');
   }
 }
 
@@ -391,6 +399,16 @@ function togglePlay() {
   else playScore(score, updatePlayButton);
   updatePlayButton();
 }
+function setFingerings(visible) {
+  showFingerings = visible;
+  $('toggle-ocarina').checked = visible;
+  try { localStorage.setItem('solfege.ocarina', visible ? '1' : '0'); } catch { /* ignoré */ }
+  if (active) render();
+}
+try { showFingerings = localStorage.getItem('solfege.ocarina') === '1'; } catch { /* ignoré */ }
+$('toggle-ocarina').checked = showFingerings;
+$('toggle-ocarina').addEventListener('change', (e) => { setFingerings(e.target.checked); e.currentTarget.blur(); });
+
 function togglePiano() {
   const box = $('toggle-piano');
   box.checked = !box.checked;
@@ -518,6 +536,7 @@ document.addEventListener('keydown', (event) => {
   else if (key === 's') action = toggleRest;
   else if (key === 'm') action = event.shiftKey ? removeMeasure : addMeasure;
   else if (key === 'k') action = togglePiano;
+  else if (key === 'o') action = () => setFingerings(!showFingerings);
   else if (key === 'h') action = toggleGuide;
 
   if (action) {
