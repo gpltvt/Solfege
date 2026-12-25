@@ -23,22 +23,23 @@ export const HOLES = [
   { id: 'Lt', label: 'pouce gauche', kind: 'thumb' },
   { id: 'Rt', label: 'pouce droit', kind: 'thumb' },
 ];
-export const HALF_HOLES = new Set(['Rp']); // trous qu'on peut boucher à moitié
+export const HALF_HOLES = new Set(); // trous qu'on peut boucher à moitié (aucun sur la notice Deekec)
 
 const LEFT = ['Lt', 'Li', 'Lm', 'Lr', 'Lp'];
 const RIGHT = ['Rt', 'Ri', 'Rm', 'Rr', 'Rp'];
 
 // spec (note écrite) -> trous bouchés. « Rp/2 » = auriculaire droit à moitié.
 export const FINGERINGS = {
+  // La et Si graves : absents de la notice, doigtés habituels des 12 trous (petits trous bouchés).
   'a/3': [...LEFT, ...RIGHT, 'Ls', 'Rs'],
   'b/3': [...LEFT, ...RIGHT, 'Rs'],
   'c/4': [...LEFT, ...RIGHT],
-  'c/4#': [...LEFT, 'Rt', 'Ri', 'Rm', 'Rr', 'Rp/2'],
+  'c/4#': [...LEFT, 'Rt', 'Ri', 'Rm', 'Rr', 'Rs'],
   'd/4': [...LEFT, 'Rt', 'Ri', 'Rm', 'Rr'],
-  'd/4#': [...LEFT, 'Rt', 'Ri', 'Rm', 'Rp'],
+  'd/4#': [...LEFT, 'Rt', 'Ri', 'Rm', 'Rs'],
   'e/4': [...LEFT, 'Rt', 'Ri', 'Rm'],
-  'f/4': [...LEFT, 'Rt', 'Ri'],
-  'f/4#': [...LEFT, 'Rt', 'Rm'],
+  'f/4': [...LEFT, 'Rt', 'Ri'], // absent de la notice (oubli d'impression) : doigté habituel
+  'f/4#': [...LEFT, 'Rt', 'Rr'],
   'g/4': [...LEFT, 'Rt'],
   'g/4#': ['Lt', 'Li', 'Lm', 'Lp', 'Rt', 'Rr'],
   'a/4': ['Lt', 'Li', 'Lm', 'Lp', 'Rt'],
@@ -47,7 +48,7 @@ export const FINGERINGS = {
   'c/5': ['Lt', 'Lp', 'Rt'],
   'c/5#': ['Lp', 'Rt', 'Rr'],
   'd/5': ['Lp', 'Rt'],
-  'd/5#': ['Lm', 'Lp'],
+  'd/5#': ['Lp', 'Rr'],
   'e/5': ['Lp'],
   'f/5': [],
 };

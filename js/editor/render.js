@@ -7,8 +7,8 @@ import { ocarinaGroup } from '../ocarina/diagram.js';
 
 export const LAYOUT = { margin: 10, rowHeight: 150, minMeasureWidth: 280 };
 const SELECT_COLOR = '#B3402A';
-const FINGERING_SPACE = 50; // hauteur ajoutée à chaque ligne quand les doigtés d'ocarina sont affichés
-const FINGERING_WIDTH = 56;
+const FINGERING_SPACE = 58; // hauteur ajoutée à chaque ligne quand les doigtés d'ocarina sont affichés
+const FINGERING_WIDTH = 50;
 
 // options.pageRows : si présent, la partition est découpée en « pages » de ce nombre de lignes (impression PDF).
 // options.fingerings : Map note -> altération réelle ; si présent, le doigté d'ocarina est dessiné sous chaque note.

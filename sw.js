@@ -5,7 +5,7 @@
 // Quand tu ajoutes un fichier au projet, ajoute-le à la liste ASSETS ci-dessous
 // et change CACHE_VERSION pour que les anciennes copies soient supprimées.
 
-const CACHE_VERSION = 'solfege-v3';
+const CACHE_VERSION = 'solfege-v4';
 
 const ASSETS = [
   './',

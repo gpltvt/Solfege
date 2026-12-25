@@ -342,7 +342,7 @@ function openChart() {
     name.textContent = `${noteLabel(pitch, accidental)} ${spec.startsWith('a/3') || spec.startsWith('b/3') ? 'grave' : parsePitchOctave(spec) === 5 ? 'aigu' : ''}`.trim();
     const staff = document.createElement('div');
     renderStaff(staff, { clef: 'treble', items: [{ pitch, duration: 'w', accidental, rest: false }], width: 90 });
-    cell.append(name, ocarinaSVG(holeStates(spec), { size: 120 }), staff);
+    cell.append(name, ocarinaSVG(holeStates(spec), { size: 140 }), staff);
     cell.addEventListener('click', () => playPitch(soundingPitch(pitch), accidental, 0.8));
     grid.append(cell);
   }

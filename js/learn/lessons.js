@@ -280,8 +280,8 @@ export const LESSONS = [
   {
     id: 'oca-9', track: 'oca', title: 'Dièses et bémols',
     intro: [
-      'Les dièses se jouent avec des doigtés « croisés » : on lève un doigt mais on en garde un autre posé plus loin. Par exemple Fa♯ : pouce droit et majeur droit, sans l’index.',
-      'Le Do♯ grave se joue en bouchant l’auriculaire droit à moitié (sur le schéma, le rond est à moitié noir ; clique deux fois sur ce trou). Un si♭ se joue comme un la♯ : c’est le même son.',
+      'Les dièses se jouent avec des doigtés « croisés » ou avec les petits trous. Do♯ : le doigté du Ré, plus le petit trou droit. Ré♯ : le doigté du Mi, plus le petit trou droit.',
+      'Fa♯ : main gauche et pouce droit, plus l’annulaire droit (sans l’index ni le majeur). Un si♭ se joue comme un la♯ : c’est le même son.',
     ],
     exercise: {
       type: 'ocaMix', types: ['ocaFingeringName', 'ocaBuildFingering'], chromatic: true,

@@ -5,14 +5,16 @@
 import { HOLES, HALF_HOLES } from './fingerings.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-// Position et rayon de chaque trou dans un repère de 120 × 72.
+// Position et rayon de chaque trou, recopiés du dessin de la notice (repère de 345 × 255).
 const GEOMETRY = {
-  Lp: [14, 30, 5.2], Lr: [26, 22, 5.2], Lm: [39, 17, 5.2], Li: [51, 24, 5.2],
-  Ri: [69, 24, 5.2], Rm: [81, 17, 5.2], Rr: [94, 22, 5.2], Rp: [106, 30, 5.2],
-  Ls: [41, 29, 2.8], Rs: [83, 29, 2.8],
-  Lt: [44, 62, 4.6], Rt: [76, 62, 4.6],
+  Li: [50, 150, 10.5], Lm: [95, 135, 10.5], Lr: [138, 112, 10.5], Lp: [160, 75, 10.5],
+  Ri: [192, 120, 10.5], Rm: [222, 90, 10.5], Rr: [258, 62, 10.5], Rp: [298, 44, 7.5],
+  Ls: [116, 160, 6.5], Rs: [205, 70, 6.5],
+  Lt: [78, 215, 10], Rt: [196, 203, 10],
 };
-const BODY = 'M6 36 C2 22 18 8 40 6 C52 5 56 9 60 9 C64 9 68 5 80 6 C102 8 118 22 114 36 C110 46 86 46 70 44 L68 52 L52 52 L50 44 C34 46 10 46 6 36 Z';
+const VIEW = { w: 345, h: 255 };
+const BODY = 'M18 160 C24 112 150 58 298 24 C338 16 346 40 324 58 C286 92 232 128 172 176 L168 238 C162 247 124 247 118 238 L112 184 C76 186 22 190 18 160 Z';
+const BAND = 'M113 186 L171 180 L170 204 L115 207 Z';
 
 const el = (name, attrs = {}) => {
   const node = document.createElementNS(NS, name);
@@ -22,10 +24,10 @@ const el = (name, attrs = {}) => {
 
 // states : { Lp: 'closed' | 'half' | 'open', ... }. options.size : largeur en px ; options.onToggle(id) : mode cliquable.
 export function ocarinaSVG(states, { size = 120, label = '', onToggle = null, muted = false } = {}) {
-  const svg = el('svg', { viewBox: '0 0 120 72', width: size, height: Math.round(size * 0.6), class: `ocarina${muted ? ' muted' : ''}` });
+  const svg = el('svg', { viewBox: `0 0 ${VIEW.w} ${VIEW.h}`, width: size, height: Math.round((size * VIEW.h) / VIEW.w), class: `ocarina${muted ? ' muted' : ''}` });
   svg.setAttribute('role', onToggle ? 'group' : 'img');
   svg.setAttribute('aria-label', label || describe(states));
-  svg.append(el('path', { d: BODY, class: 'oc-body' }));
+  svg.append(el('path', { d: BODY, class: 'oc-body' }), el('path', { d: BAND, class: 'oc-band' }));
 
   for (const hole of HOLES) {
     const [cx, cy, r] = GEOMETRY[hole.id];
@@ -42,7 +44,7 @@ export function ocarinaSVG(states, { size = 120, label = '', onToggle = null, mu
       g.setAttribute('tabindex', '0');
       g.setAttribute('role', 'button');
       g.setAttribute('aria-label', title.textContent);
-      g.append(el('circle', { cx, cy, r: Math.max(r + 3, 7), class: 'oc-hit' }));
+      g.append(el('circle', { cx, cy, r: Math.max(r + 6, 14), class: 'oc-hit' }));
       g.addEventListener('click', () => onToggle(hole.id));
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(hole.id); }
@@ -67,9 +69,9 @@ function describe(states) {
   return `Doigté : ${closed.length} trou(s) bouché(s) : ${closed.join(', ')}${half.length ? `. À moitié : ${half.join(', ')}` : ''}`;
 }
 
-// Version texte du SVG (pour l'insérer dans la partition de l'éditeur, dessinée par VexFlow).
+// Groupe SVG (pour l'insérer dans la partition de l'éditeur, dessinée par VexFlow).
 export function ocarinaGroup(states, x, y, width) {
-  const scale = width / 120;
+  const scale = width / VIEW.w;
   const g = el('g', { transform: `translate(${x - width / 2} ${y}) scale(${scale})`, class: 'ocarina-mini' });
   const svg = ocarinaSVG(states);
   [...svg.childNodes].forEach((child) => g.append(child));
